@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo System — Raghu Chary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg:       #0C0B09;
+            --surface:  #161412;
+            --border:   #2A2724;
+            --text:     #EDE8DF;
+            --text-2:   #B0A99F;
+            --text-3:   #736D64;
+            --accent:   #C47A2E;
+            --light-bg: #F4EFE6;
+            --light-bg2:#EAE4D9;
+            --font-d:   'Cormorant Garamond', Georgia, serif;
+            --font-b:   'DM Sans', system-ui, sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-b);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Page Header ──────────────────────────────── */
+        .page-header {
+            border-bottom: 1px solid var(--border);
+            padding: 40px 64px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .page-header-left { }
+
+        .page-eyebrow {
+            font-size: 0.6875rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .page-eyebrow::before {
+            content: '';
+            display: block;
+            width: 20px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .page-title {
+            font-family: var(--font-d);
+            font-size: 2.625rem;
+            font-weight: 500;
+            letter-spacing: -0.015em;
+            color: var(--text);
+            line-height: 1.1;
+        }
+
+        .page-meta {
+            font-size: 0.8125rem;
+            color: var(--text-3);
+            line-height: 1.6;
+            text-align: right;
+            max-width: 320px;
+        }
+
+        /* ── Logo Section ─────────────────────────────── */
+        .logo-section {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo-section-header {
+            padding: 32px 64px 0;
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+        }
+
+        .logo-num {
+            font-family: var(--font-d);
+            font-size: 5rem;
+            font-weight: 300;
+            color: var(--border);
+            line-height: 1;
+            letter-spacing: -0.04em;
+            flex-shrink: 0;
+        }
+
+        .logo-section-meta { }
+
+        .logo-section-name {
+            font-family: var(--font-d);
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--text);
+            letter-spacing: -0.01em;
+            margin-bottom: 4px;
+        }
+
+        .logo-section-desc {
+            font-size: 0.875rem;
+            color: var(--text-3);
+            font-weight: 300;
+        }
+
+        /* ── Panels grid ──────────────────────────────── */
+        .panels {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .panel {
+            padding: 64px;
+            display: flex;
+            flex-direction: column;
+            gap: 48px;
+            min-height: 260px;
+        }
+
+        .panel--dark {
+            background: var(--bg);
+        }
+
+        .panel--light {
+            background: var(--light-bg);
+            border-left: 1px solid var(--border);
+        }
+
+        .panel-label {
+            font-size: 0.6875rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .panel--dark  .panel-label { color: var(--text-3); }
+        .panel--light .panel-label { color: #9A9088; }
+
+        .logo-display {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        .logo-display svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* ── Scale strip ──────────────────────────────── */
+        .scale-strip {
+            border-top: 1px solid var(--border);
+            padding: 28px 64px;
+            display: flex;
+            align-items: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+
+        .scale-label {
+            font-size: 0.6875rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-3);
+            flex-shrink: 0;
+        }
+
+        .scale-items {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+
+        .scale-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .scale-size {
+            font-size: 0.6875rem;
+            color: var(--text-3);
+            letter-spacing: 0.06em;
+        }
+
+        /* ── Colour chips ─────────────────────────────── */
+        .chips-section {
+            border-bottom: 1px solid var(--border);
+            padding: 40px 64px;
+        }
+
+        .chips-title {
+            font-size: 0.6875rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chips-title::before {
+            content: '';
+            display: block;
+            width: 20px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .chips-grid {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .chip {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chip-swatch {
+            width: 64px;
+            height: 40px;
+            border-radius: 2px;
+            border: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .chip-hex {
+            font-size: 0.75rem;
+            color: var(--text-3);
+            letter-spacing: 0.04em;
+            font-family: 'DM Mono', 'Fira Code', monospace;
+        }
+
+        .chip-name {
+            font-size: 0.6875rem;
+            color: var(--text-3);
+            letter-spacing: 0.04em;
+            margin-top: -6px;
+        }
+
+        /* ── Footer ───────────────────────────────────── */
+        .page-footer {
+            padding: 28px 64px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .footer-note {
+            font-size: 0.8125rem;
+            color: var(--text-3);
+            font-weight: 300;
+        }
+
+        .footer-name {
+            font-family: var(--font-d);
+            font-size: 1rem;
+            font-weight: 500;
+            font-style: italic;
+            color: var(--text-3);
+        }
+
+        /* ── Responsive ───────────────────────────────── */
+        @media (max-width: 768px) {
+            .page-header, .logo-section-header,
+            .scale-strip, .chips-section, .page-footer { padding-left: 28px; padding-right: 28px; }
+            .panels { grid-template-columns: 1fr; }
+            .panel { padding: 40px 28px; }
+            .panel--light { border-left: none; border-top: 1px solid var(--border); }
+            .page-meta { text-align: left; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ── Page Header ──────────────────────────────────────── -->
+    <header class="page-header">
+        <div class="page-header-left">
+            <p class="page-eyebrow">Brand Identity</p>
+            <h1 class="page-title">Logo System</h1>
+        </div>
+        <p class="page-meta">
+            Two logo options for Raghu Chary's personal brand.<br>
+            Each shown on dark and light backgrounds.
+        </p>
+    </header>
+
+    <!-- ════════════════════════════════════════════════════════
+         LOGO 01 — Mark + Wordmark
+    ════════════════════════════════════════════════════════ -->
+    <section class="logo-section">
+        <div class="logo-section-header">
+            <span class="logo-num">01</span>
+            <div class="logo-section-meta">
+                <div class="logo-section-name">Mark + Wordmark</div>
+                <div class="logo-section-desc">Navigation diamond icon &middot; Serif caps wordmark &middot; DM Sans subtitle</div>
+            </div>
+        </div>
+
+        <div class="panels">
+            <!-- Dark panel -->
+            <div class="panel panel--dark">
+                <span class="panel-label">Dark background</span>
+                <div class="logo-display">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 68" fill="none" width="360" height="68" aria-label="Raghu Chary logo — dark version">
+                        <!-- Mark: Navigation Diamond -->
+                        <path d="M34 10 L56 34 L34 58 L12 34 Z" stroke="#C47A2E" stroke-width="1.5"/>
+                        <line x1="12" y1="34" x2="56" y2="34" stroke="#C47A2E" stroke-width="0.6" stroke-opacity="0.25"/>
+                        <line x1="34" y1="10" x2="34" y2="58" stroke="#C47A2E" stroke-width="0.6" stroke-opacity="0.25"/>
+                        <line x1="34" y1="4" x2="34" y2="10" stroke="#C47A2E" stroke-width="1.5" stroke-linecap="round"/>
+                        <line x1="56" y1="34" x2="62" y2="34" stroke="#C47A2E" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="34" cy="34" r="2.5" fill="#C47A2E"/>
+                        <!-- Wordmark -->
+                        <text x="80" y="29" font-family="'Cormorant Garamond', Georgia, serif" font-size="26" font-weight="500" letter-spacing="3.5" fill="#EDE8DF">RAGHU CHARY</text>
+                        <line x1="80" y1="37.5" x2="356" y2="37.5" stroke="#3A3630" stroke-width="0.5"/>
+                        <text x="81" y="52" font-family="'DM Sans', system-ui, sans-serif" font-size="8" font-weight="400" letter-spacing="3.5" fill="#736D64">MSP GROWTH · ASIA PACIFIC</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Light panel -->
+            <div class="panel panel--light">
+                <span class="panel-label">Light background</span>
+                <div class="logo-display">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 68" fill="none" width="360" height="68" aria-label="Raghu Chary logo — light version">
+                        <!-- Mark: Navigation Diamond -->
+                        <path d="M34 10 L56 34 L34 58 L12 34 Z" stroke="#C47A2E" stroke-width="1.5"/>
+                        <line x1="12" y1="34" x2="56" y2="34" stroke="#C47A2E" stroke-width="0.6" stroke-opacity="0.3"/>
+                        <line x1="34" y1="10" x2="34" y2="58" stroke="#C47A2E" stroke-width="0.6" stroke-opacity="0.3"/>
+                        <line x1="34" y1="4" x2="34" y2="10" stroke="#C47A2E" stroke-width="1.5" stroke-linecap="round"/>
+                        <line x1="56" y1="34" x2="62" y2="34" stroke="#C47A2E" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="34" cy="34" r="2.5" fill="#C47A2E"/>
+                        <!-- Wordmark — dark text for light bg -->
+                        <text x="80" y="29" font-family="'Cormorant Garamond', Georgia, serif" font-size="26" font-weight="500" letter-spacing="3.5" fill="#1D1B18">RAGHU CHARY</text>
+                        <line x1="80" y1="37.5" x2="356" y2="37.5" stroke="#C4BEB8" stroke-width="0.5"/>
+                        <text x="81" y="52" font-family="'DM Sans', system-ui, sans-serif" font-size="8" font-weight="400" letter-spacing="3.5" fill="#9A9088">MSP GROWTH · ASIA PACIFIC</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scale strip -->
+        <div class="scale-strip">
+            <span class="scale-label">At scale</span>
+            <div class="scale-items">
+                <div class="scale-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 68" fill="none" width="220" height="42">
+                        <path d="M34 10 L56 34 L34 58 L12 34 Z" stroke="#C47A2E" stroke-width="1.5"/>
+                        <line x1="34" y1="4" x2="34" y2="10" stroke="#C47A2E" stroke-width="1.5" stroke-linecap="round"/>
+                        <line x1="56" y1="34" x2="62" y2="34" stroke="#C47A2E" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="34" cy="34" r="2.5" fill="#C47A2E"/>
+                        <text x="80" y="29" font-family="'Cormorant Garamond', Georgia, serif" font-size="26" font-weight="500" letter-spacing="3.5" fill="#EDE8DF">RAGHU CHARY</text>
+                        <line x1="80" y1="37.5" x2="356" y2="37.5" stroke="#3A3630" stroke-width="0.5"/>
+                        <text x="81" y="52" font-family="'DM Sans', system-ui, sans-serif" font-size="8" font-weight="400" letter-spacing="3.5" fill="#736D64">MSP GROWTH · ASIA PACIFIC</text>
+                    </svg>
+                    <span class="scale-size">220px</span>
+                </div>
+                <div class="scale-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 68" fill="none" width="140" height="27">
+                        <path d="M34 10 L56 34 L34 58 L12 34 Z" stroke="#C47A2E" stroke-width="1.5"/>
+                        <line x1="34" y1="4" x2="34" y2="10" stroke="#C47A2E" stroke-width="1.5" stroke-linecap="round"/>
+                        <line x1="56" y1="34" x2="62" y2="34" stroke="#C47A2E" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="34" cy="34" r="2.5" fill="#C47A2E"/>
+                        <text x="80" y="29" font-family="'Cormorant Garamond', Georgia, serif" font-size="26" font-weight="500" letter-spacing="3.5" fill="#EDE8DF">RAGHU CHARY</text>
+                        <line x1="80" y1="37.5" x2="356" y2="37.5" stroke="#3A3630" stroke-width="0.5"/>
+                        <text x="81" y="52" font-family="'DM Sans', system-ui, sans-serif" font-size="8" font-weight="400" letter-spacing="3.5" fill="#736D64">MSP GROWTH · ASIA PACIFIC</text>
+                    </svg>
+                    <span class="scale-size">140px</span>
+                </div>
+                <div class="scale-item">
+                    <!-- Mark only at small size -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 68" fill="none" width="32" height="32">
+                        <path d="M34 10 L56 34 L34 58 L12 34 Z" stroke="#C47A2E" stroke-width="1.5"/>
+                        <line x1="34" y1="4" x2="34" y2="10" stroke="#C47A2E" stroke-width="1.5" stroke-linecap="round"/>
+                        <line x1="56" y1="34" x2="62" y2="34" stroke="#C47A2E" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="34" cy="34" r="2.5" fill="#C47A2E"/>
+                    </svg>
+                    <span class="scale-size">Mark only · 32px</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         LOGO 02 — Typographic
+    ════════════════════════════════════════════════════════ -->
+    <section class="logo-section">
+        <div class="logo-section-header">
+            <span class="logo-num">02</span>
+            <div class="logo-section-meta">
+                <div class="logo-section-name">Typographic</div>
+                <div class="logo-section-desc">Cormorant Garamond italic · Gold rule · DM Sans tracked caps</div>
+            </div>
+        </div>
+
+        <div class="panels">
+            <!-- Dark panel -->
+            <div class="panel panel--dark">
+                <span class="panel-label">Dark background</span>
+                <div class="logo-display">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 98" fill="none" width="252" height="98" aria-label="Raghu Chary typographic logo — dark version">
+                        <text x="3" y="52" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="54" font-weight="400" letter-spacing="-0.5" fill="#C47A2E">Raghu</text>
+                        <line x1="3" y1="61" x2="249" y2="61" stroke="#C47A2E" stroke-width="0.75"/>
+                        <text x="5" y="80" font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="300" letter-spacing="23" fill="#EDE8DF">CHARY</text>
+                        <text x="5" y="93" font-family="'DM Sans', system-ui, sans-serif" font-size="7.5" font-weight="400" letter-spacing="2.5" fill="#736D64">MSP GROWTH · ASIA PACIFIC</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Light panel -->
+            <div class="panel panel--light">
+                <span class="panel-label">Light background</span>
+                <div class="logo-display">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 98" fill="none" width="252" height="98" aria-label="Raghu Chary typographic logo — light version">
+                        <text x="3" y="52" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="54" font-weight="400" letter-spacing="-0.5" fill="#C47A2E">Raghu</text>
+                        <line x1="3" y1="61" x2="249" y2="61" stroke="#C47A2E" stroke-width="0.75"/>
+                        <!-- Dark text for light bg -->
+                        <text x="5" y="80" font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="300" letter-spacing="23" fill="#1D1B18">CHARY</text>
+                        <text x="5" y="93" font-family="'DM Sans', system-ui, sans-serif" font-size="7.5" font-weight="400" letter-spacing="2.5" fill="#9A9088">MSP GROWTH · ASIA PACIFIC</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scale strip -->
+        <div class="scale-strip">
+            <span class="scale-label">At scale</span>
+            <div class="scale-items">
+                <div class="scale-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 98" fill="none" width="188" height="73">
+                        <text x="3" y="52" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="54" font-weight="400" letter-spacing="-0.5" fill="#C47A2E">Raghu</text>
+                        <line x1="3" y1="61" x2="249" y2="61" stroke="#C47A2E" stroke-width="0.75"/>
+                        <text x="5" y="80" font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="300" letter-spacing="23" fill="#EDE8DF">CHARY</text>
+                        <text x="5" y="93" font-family="'DM Sans', system-ui, sans-serif" font-size="7.5" font-weight="400" letter-spacing="2.5" fill="#736D64">MSP GROWTH · ASIA PACIFIC</text>
+                    </svg>
+                    <span class="scale-size">188px</span>
+                </div>
+                <div class="scale-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 98" fill="none" width="120" height="47">
+                        <text x="3" y="52" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="54" font-weight="400" letter-spacing="-0.5" fill="#C47A2E">Raghu</text>
+                        <line x1="3" y1="61" x2="249" y2="61" stroke="#C47A2E" stroke-width="0.75"/>
+                        <text x="5" y="80" font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="300" letter-spacing="23" fill="#EDE8DF">CHARY</text>
+                        <text x="5" y="93" font-family="'DM Sans', system-ui, sans-serif" font-size="7.5" font-weight="400" letter-spacing="2.5" fill="#736D64">MSP GROWTH · ASIA PACIFIC</text>
+                    </svg>
+                    <span class="scale-size">120px</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Colour System ─────────────────────────────────────── -->
+    <section class="chips-section">
+        <p class="chips-title">Colour system</p>
+        <div class="chips-grid">
+            <div class="chip">
+                <div class="chip-swatch" style="background:#C47A2E;"></div>
+                <span class="chip-hex">#C47A2E</span>
+                <span class="chip-name">Amber Gold · Accent</span>
+            </div>
+            <div class="chip">
+                <div class="chip-swatch" style="background:#0C0B09; border-color: #3A3630;"></div>
+                <span class="chip-hex">#0C0B09</span>
+                <span class="chip-name">Charcoal · Primary bg</span>
+            </div>
+            <div class="chip">
+                <div class="chip-swatch" style="background:#EDE8DF;"></div>
+                <span class="chip-hex">#EDE8DF</span>
+                <span class="chip-name">Bone White · Primary text</span>
+            </div>
+            <div class="chip">
+                <div class="chip-swatch" style="background:#736D64;"></div>
+                <span class="chip-hex">#736D64</span>
+                <span class="chip-name">Warm Grey · Secondary</span>
+            </div>
+            <div class="chip">
+                <div class="chip-swatch" style="background:#F4EFE6; border-color: #D4CFC8;"></div>
+                <span class="chip-hex">#F4EFE6</span>
+                <span class="chip-name">Warm Cream · Light bg</span>
+            </div>
+            <div class="chip">
+                <div class="chip-swatch" style="background:#1D1B18; border-color: #3A3630;"></div>
+                <span class="chip-hex">#1D1B18</span>
+                <span class="chip-name">Deep Charcoal · Light text</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Footer ─────────────────────────────────────────────── -->
+    <footer class="page-footer">
+        <p class="footer-note">Files: logo-v1.svg &nbsp;·&nbsp; logo-v2.svg &nbsp;·&nbsp; Fonts: Cormorant Garamond + DM Sans</p>
+        <span class="footer-name">Raghu Chary</span>
+    </footer>
+
+</body>
+</html>
